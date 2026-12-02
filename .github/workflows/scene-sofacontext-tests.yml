@@ -1,0 +1,27 @@
+# Goes into the SofaUnity repo as .github/workflows/scene-sofacontext-tests.yml
+# On every PR (opened, new commits pushed, reopened), runs the scene tests on the self-hosted
+# runner of the Unity test PC. The PC does its own checkout in C:\projects\UnityCI\TestSofaUnity_CI,
+# so there is no actions/checkout step.
+name: Scene SofaContext tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:        # "Run workflow" button in the Actions tab, for manual runs
+
+permissions:
+  contents: read
+
+# a newer push to the same PR cancels the run still going for the older commit
+concurrency:
+  group: scene-sofacontext-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scene-sofacontext-tests:
+    runs-on: [self-hosted, Windows, unity-sofa]
+    timeout-minutes: 120
+    steps:
+      - name: Run scene tests on the Unity PC
+        shell: cmd
+        run: python -u C:\projects\UnityCI\on_pull_request.py
