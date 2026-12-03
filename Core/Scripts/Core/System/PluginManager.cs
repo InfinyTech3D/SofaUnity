@@ -346,6 +346,7 @@ namespace SofaUnity
         [InitializeOnLoadMethod]
         static void RegisterDefaultPlugin()
         {
+            PluginManager.Instance.RegisterPlugin("InfinyToolkit");
             PluginManager.Instance.RegisterPlugin("MeshRefinement");
             PluginManager.Instance.RegisterPlugin("SofaCarving");
             PluginManager.Instance.RegisterPlugin("SofaSphFluid");

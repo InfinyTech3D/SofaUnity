@@ -216,7 +216,9 @@ namespace SofaUnity
 #endif
 
                 m_mesh.name = "SofaVisualModel";
-                m_mesh.vertices = new Vector3[0];
+
+                m_mesh.Clear();
+
                 m_sofaMeshAPI.updateMesh(m_mesh);
 
                 m_mesh.triangles = m_sofaMeshAPI.createTriangulation();

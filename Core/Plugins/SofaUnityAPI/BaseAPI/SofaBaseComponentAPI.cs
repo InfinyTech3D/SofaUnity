@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Runtime.InteropServices;
 
@@ -917,24 +917,48 @@ namespace SofaUnityAPI
         //////////            API to Communication with Sofa component            ///////////////
         /////////////////////////////////////////////////////////////////////////////////////////
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaComponentAPI_getPossibleTypes(IntPtr obj, string componentName);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaComponentAPI_getComponentType(IntPtr obj, string componentName);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaComponentAPI_getComponentDisplayName(IntPtr obj, string componentName);
 
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_reinitComponent(IntPtr obj, string componentName);
 
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaComponentAPI_getDataFields(IntPtr obj, string componentName);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaComponentAPI_getLinks(IntPtr obj, string componentName);
 
         /////////////////////////////////////////////////////////////////////////////////////////
@@ -942,189 +966,381 @@ namespace SofaUnityAPI
         /////////////////////////////////////////////////////////////////////////////////////////
 
         /// Data API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getDataCounter(IntPtr obj, string componentName, string dataName, int[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getDataFlags(IntPtr obj, string componentName, string dataName, int[] value);
 
 
         /// Bool API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getBoolValue(IntPtr obj, string componentName, string dataName, bool[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getBoolValueAsInt(IntPtr obj, string componentName, string dataName, int[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setBoolValue(IntPtr obj, string componentName, string dataName, bool value);
 
 
         /// Int API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getIntValue(IntPtr obj, string componentName, string dataName, int[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setIntValue(IntPtr obj, string componentName, string dataName, int value);
 
 
         /// UInt API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getUIntValue(IntPtr obj, string componentName, string dataName, uint[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setUIntValue(IntPtr obj, string componentName, string dataName, uint value);
 
 
         /// Float API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getFloatValue(IntPtr obj, string componentName, string dataName, float[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setFloatValue(IntPtr obj, string componentName, string dataName, float value);
 
 
         /// Double API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getDoubleValue(IntPtr obj, string componentName, string dataName, double[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setDoubleValue(IntPtr obj, string componentName, string dataName, double value);
 
 
         /// String API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaComponentAPI_getStringValue(IntPtr obj, string componentName, string dataName);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setStringValue(IntPtr obj, string componentName, string dataName, string value);
 
 
 
         // Vec2i API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVec2iValue(IntPtr obj, string componentName, string dataName, int[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVec2iValue(IntPtr obj, string componentName, string dataName, int[] values);
 
 
         // Vec2f API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVec2fValue(IntPtr obj, string componentName, string dataName, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVec2fValue(IntPtr obj, string componentName, string dataName, float[] values);
 
 
         // Vec2 API 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVec2Value(IntPtr obj, string componentName, string dataName, bool doubleValue, float[] values);
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVec2Value(IntPtr obj, string componentName, string dataName, bool doubleValue, float[] values);
 
 
 
         /// Vec3i API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVec3iValue(IntPtr obj, string componentName, string dataName, int[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVec3iValue(IntPtr obj, string componentName, string dataName, int[] values);
 
 
         /// Vec3f API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVec3fValue(IntPtr obj, string componentName, string dataName, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVec3fValue(IntPtr obj, string componentName, string dataName, float[] values);
 
 
         /// Vec3 API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVec3Value(IntPtr obj, string componentName, string dataName, bool doubleValue, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVec3Value(IntPtr obj, string componentName, string dataName, bool doubleValue, float[] values);
 
 
         /// Vec4f API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVec4fValue(IntPtr obj, string componentName, string dataName, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVec4fValue(IntPtr obj, string componentName, string dataName, float[] values);
 
 
         /// Vec4 API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVec4Value(IntPtr obj, string componentName, string dataName, bool doubleValue, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVec4Value(IntPtr obj, string componentName, string dataName, bool doubleValue, float[] values);
 
 
 
         /// Rigid3f API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getRigid3fValue(IntPtr obj, string componentName, string dataName, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setRigid3fValue(IntPtr obj, string componentName, string dataName, float[] values);
 
 
         /// Rigid3 API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getRigid3Value(IntPtr obj, string componentName, string dataName, bool doubleValue, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setRigid3Value(IntPtr obj, string componentName, string dataName, bool doubleValue, float[] values);
 
 
 
         /// Vector<float> and Vector<int> API, need to get the size before set/get
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVectorSize(IntPtr obj, string componentName, string dataName, string dataType, int[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVectorValue(IntPtr obj, string componentName, string dataName, string dataType, int size, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVectorValue(IntPtr obj, string componentName, string dataName, string dataType, int size, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVectorfValue(IntPtr obj, string componentName, string dataName, int size, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVectorfValue(IntPtr obj, string componentName, string dataName, int size, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVectoriValue(IntPtr obj, string componentName, string dataName, int size, int[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVectoriValue(IntPtr obj, string componentName, string dataName, int size, int[] values);
 
 
         /// Vector <vec2> API, need to get the size before set/get: size the number of vec2
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVecofVec2Size(IntPtr obj, string componentName, string dataName, bool doubleValue, int[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVecofVec2Value(IntPtr obj, string componentName, string dataName, int size, bool doubleValue, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVecofVec2Value(IntPtr obj, string componentName, string dataName, int size, bool doubleValue, float[] values);
 
 
         /// Vector <vec3> API, need to get the size before set/get: size the number of vec3
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVecofVec3Size(IntPtr obj, string componentName, string dataName, bool doubleValue, int[] value);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_setVecofVec3Value(IntPtr obj, string componentName, string dataName, int size, bool doubleValue, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaComponentAPI_getVecofVec3Value(IntPtr obj, string componentName, string dataName, int size, bool doubleValue, float[] values);
     }
 }
