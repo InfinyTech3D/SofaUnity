@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -44,23 +44,23 @@ namespace SofaUnity
 
                 if (m_sofaDetectionOutputs == null)
                 {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                    Debug.LogWarning("[SOFA WebGL] Collision detection output visualization is unavailable in this packaged scene.");
+                    m_drawCollisions = false;
+                    enabled = false;
+#else
                     Debug.LogError("SofaDetectionDisplay component not set and not found.");
+#endif
                     isReady = false;
                     return;
                 }
             }
-            else
+            if (d_sofaCollisionPoints == null && m_sofaDetectionOutputs.m_dataArchiver != null)
+                d_sofaCollisionPoints = m_sofaDetectionOutputs.m_dataArchiver.GetVectorData("collisionPoints") as SofaDataVectorVec3;
+            if (d_sofaCollisionPoints == null)
             {
-                if (d_sofaCollisionPoints == null)
-                {
-                    d_sofaCollisionPoints = (SofaDataVectorVec3)m_sofaDetectionOutputs.m_dataArchiver.GetVectorData("collisionPoints");
-                }
-                // if no collision outputs, exit
-                if (d_sofaCollisionPoints == null)
-                {
-                    isReady = false;
-                    return;
-                }
+                isReady = false;
+                return;
             }
 
             if (lineMat == null)
@@ -112,10 +112,10 @@ namespace SofaUnity
 
         void DrawCollisionLines()
         {
-            if (!m_drawCollisions || !isReady)
+            if (!m_drawCollisions || !isReady || m_collisionPoints == null || lineMat == null)
                 return;
 
-            for (int i=0; i<m_collisionPoints.Length; i+=2)
+            for (int i=0; i+1<m_collisionPoints.Length; i+=2)
             {
                 Vector3 ptA = m_collisionPoints[i];
                 Vector3 ptB = m_collisionPoints[i + 1];

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -87,7 +87,7 @@ namespace SofaUnity
         /// Method called by @sa SofaBaseComponent::Start() method. to add more init steps
         protected override void Init_impl()
         {
-            if (m_sofaMesh == null)
+            if (m_sofaMesh == null && m_ownerNode != null)
             {
                 m_sofaMesh = m_ownerNode.GetSofaMesh();
                 if (m_sofaMesh == null)
@@ -99,7 +99,7 @@ namespace SofaUnity
                 }
             }
 
-            if (m_isCollisionActive == null)
+            if (m_isCollisionActive == null && m_dataArchiver != null)
             {
                 m_isCollisionActive = m_dataArchiver.GetSofaBoolData("active");
 
@@ -129,7 +129,7 @@ namespace SofaUnity
                 CreateCollisionElements();
             }
 
-            if (!m_collisionVisuInit)
+            if (!m_collisionVisuInit || m_sofaMesh == null)
                 return;
 
 
@@ -165,6 +165,12 @@ namespace SofaUnity
         /// Method called to create the collision element will redirect to specialised method according to the type of collision element
         protected void CreateCollisionElements()
         {
+            if (m_sofaMesh == null && m_ownerNode != null)
+                m_sofaMesh = m_ownerNode.FindSofaMesh();
+            if (m_sofaMesh == null)
+                return;
+
+            GetCollisionMaterial();
             if (this.m_componentType == "SphereCollisionModel")
             {
                 CreateSphereCollisionModel(0.0f);
@@ -188,6 +194,12 @@ namespace SofaUnity
                 if (m_collisionElement.Count != m_sofaMesh.NbVertices())
                 {
                     //Debug.LogError("SphereCollisionModel, not the same number of spheres as the mesh vertices count: " + m_collisionElement.Count + " vs " + m_sofaMesh.NbVertices());
+                    foreach (GameObject oldSphere in m_collisionElement)
+                        if (oldSphere != null)
+                        {
+                            if (Application.isPlaying) Destroy(oldSphere);
+                            else DestroyImmediate(oldSphere);
+                        }
                     m_collisionElement = null;
                 }
                 else
@@ -210,7 +222,7 @@ namespace SofaUnity
                 else
                 {
                     SofaFloatData dataf = this.m_dataArchiver.GetSofaFloatData("radius");
-                    if (datad != null)
+                    if (dataf != null)
                         radius = dataf.Value;
                 }
             }
@@ -221,11 +233,18 @@ namespace SofaUnity
 
             for (int i = 0; i < nbrSpheres; i++)
             {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                // SOFA owns collision physics. This GameObject is only a visualization.
+                GameObject sphere = new GameObject("SphereCollision_" + i);
+                sphere.AddComponent<MeshFilter>().sharedMesh = GetWebGLSphereMesh();
+                sphere.AddComponent<MeshRenderer>();
+#else
                 GameObject sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 sphere.name = "SphereCollision_" + i;
+#endif
+                sphere.transform.SetParent(this.transform, false);
                 sphere.transform.localPosition = m_sofaMesh.GetPosition(i);
                 sphere.transform.localScale = scaleRadius;
-                sphere.transform.parent = this.transform;
                 sphere.GetComponent<MeshRenderer>().sharedMaterial = m_collisionMaterial;
                 m_collisionElement.Add(sphere);
             }
@@ -234,14 +253,64 @@ namespace SofaUnity
         }
 
 
-        /// Specialized method to create the sphere collision elements
+#if UNITY_WEBGL && !UNITY_EDITOR
+        private static Mesh s_webGLSphereMesh;
+
+        // Shared unit-diameter sphere, without a Unity SphereCollider.
+        private static Mesh GetWebGLSphereMesh()
+        {
+            if (s_webGLSphereMesh != null)
+                return s_webGLSphereMesh;
+
+            const int rings = 8;
+            const int segments = 12;
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var triangles = new List<int>();
+            for (int ring = 0; ring <= rings; ring++)
+            {
+                float theta = Mathf.PI * ring / rings;
+                for (int segment = 0; segment <= segments; segment++)
+                {
+                    float phi = 2f * Mathf.PI * segment / segments;
+                    Vector3 n = new Vector3(Mathf.Sin(theta) * Mathf.Cos(phi),
+                        Mathf.Cos(theta), Mathf.Sin(theta) * Mathf.Sin(phi));
+                    vertices.Add(n * 0.5f);
+                    normals.Add(n);
+                }
+            }
+            for (int ring = 0; ring < rings; ring++)
+            {
+                for (int segment = 0; segment < segments; segment++)
+                {
+                    int a = ring * (segments + 1) + segment;
+                    int b = a + segments + 1;
+                    if (ring != 0)
+                    {
+                        triangles.Add(a); triangles.Add(a + 1); triangles.Add(b);
+                    }
+                    if (ring != rings - 1)
+                    {
+                        triangles.Add(a + 1); triangles.Add(b + 1); triangles.Add(b);
+                    }
+                }
+            }
+            s_webGLSphereMesh = new Mesh { name = "SOFA WebGL Collision Sphere" };
+            s_webGLSphereMesh.SetVertices(vertices);
+            s_webGLSphereMesh.SetNormals(normals);
+            s_webGLSphereMesh.SetTriangles(triangles, 0);
+            s_webGLSphereMesh.RecalculateBounds();
+            return s_webGLSphereMesh;
+        }
+#endif
+
+        /// Specialized method to create the triangle collision elements
         protected void CreateTriangleCollisionModel()
         {
             if (m_collisionElement != null)
             {
                 if (m_collisionElement.Count == 0)
                 {
-                    Debug.Log("exist but is empty, why??");
                     m_collisionElement = null;
                 }
                 else
@@ -251,6 +320,9 @@ namespace SofaUnity
                 }
             }
 
+            if (m_sofaMesh.SofaMeshTopology == null || m_sofaMesh.SofaMeshTopology.m_mesh == null)
+                return;
+
             GameObject triangulation = new GameObject("TriangleCollision");
             triangulation.transform.SetParent(this.transform, false); 
 
@@ -259,10 +331,11 @@ namespace SofaUnity
             renderer.sharedMaterial = m_collisionMaterial;
 
             MeshFilter mf = triangulation.AddComponent<MeshFilter>();
-            mf.mesh = m_sofaMesh.SofaMeshTopology.m_mesh;
+            mf.sharedMesh = m_sofaMesh.SofaMeshTopology.m_mesh;
 
             m_collisionElement = new List<GameObject>();
             m_collisionElement.Add(triangulation);
+            m_collisionVisuInit = true;
         }
 
 
@@ -280,7 +353,8 @@ namespace SofaUnity
 
             foreach(GameObject elem in m_collisionElement)
             {
-                elem.SetActive(true);
+                if (elem != null)
+                    elem.SetActive(true);
             }
         }
 
@@ -292,28 +366,37 @@ namespace SofaUnity
 
             foreach (GameObject elem in m_collisionElement)
             {
-                elem.SetActive(false);
+                if (elem != null)
+                    elem.SetActive(false);
             }
         }
 
         /// Method to update the collision elements positions
         protected void UpdateCollisionElements()
         {
+            if (m_sofaMesh == null || m_collisionElement == null || m_collisionElement.Count == 0)
+                return;
             if (this.m_componentType == "SphereCollisionModel" || this.m_componentType == "PointCollisionModel")
             {
-                int nbrSpheres = m_collisionElement.Count;
+                int nbrSpheres = Mathf.Min(m_collisionElement.Count, m_sofaMesh.NbVertices());
                 for (int i = 0; i < nbrSpheres; i++)
                 {
                     GameObject sphere = m_collisionElement[i];
-                    sphere.transform.localPosition = m_sofaMesh.GetPosition(i);
+                    if (sphere != null)
+                        sphere.transform.localPosition = m_sofaMesh.GetPosition(i);
                 }
             }
             else if (this.m_componentType == "TriangleCollisionModel")
             {
                 GameObject triangulation = m_collisionElement[0];
+                if (triangulation == null || m_sofaMesh.SofaMeshTopology == null)
+                    return;
+                Mesh sourceMesh = m_sofaMesh.SofaMeshTopology.m_mesh;
                 MeshFilter mf = triangulation.GetComponent<MeshFilter>();
-                mf.mesh.vertices = m_sofaMesh.SofaMeshTopology.m_mesh.vertices;
-                mf.mesh.normals = m_sofaMesh.SofaMeshTopology.m_mesh.normals;
+                if (sourceMesh == null || mf == null)
+                    return;
+                // Share the live topology rather than copying vertices into stale triangles.
+                mf.sharedMesh = sourceMesh;
             }
         }
 
