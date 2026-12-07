@@ -1,6 +1,6 @@
 # Goes into the SofaUnity repo as .github/workflows/scene-sofacontext-tests.yml
 # On every PR (opened, new commits pushed, reopened), runs the scene tests on the self-hosted
-# runner of the Unity test PC. The PC does its own checkout in C:\projects\UnityCI\TestSofaUnity_CI,
+# runner of the Unity test PC. The PC does its own checkout in C:\projects\UnityCI\SofaUnity\TestSofaUnity_CI,
 # so there is no actions/checkout step.
 name: Scene SofaContext tests
 
@@ -24,4 +24,4 @@ jobs:
     steps:
       - name: Run scene tests on the Unity PC
         shell: cmd
-        run: python -u C:\projects\UnityCI\on_pull_request.py
+        run: python -u C:\projects\UnityCI\SofaUnity\on_pull_request.py
