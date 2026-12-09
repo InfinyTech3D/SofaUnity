@@ -11,58 +11,7 @@
         "ignore_errors": []
     },
     "scenes": [
-        {
-            "name": "XRay_Caduceus",
-            "path": "Assets/SofaUnity/Modules/Fluoroscopy/Examples/XRay_Caduceus.unity"
-        },
-        {
-            "name": "01-Geomagic-Motion",
-            "path": "Assets/SofaUnity/Modules/Geomagic/Examples/01-Geomagic-Motion.unity"
-        },
-        {
-            "name": "Inverse3-01-DeviceMotion",
-            "path": "Assets/SofaUnity/Modules/HaplyRobotics/Examples/Inverse3-01-DeviceMotion.unity"
-        },
-        {
-            "name": "Demo_01_SingleGrasper-motion",
-            "path": "Assets/SofaUnity/Modules/HapticAvatar/Examples/Demo_01_SingleGrasper-motion.unity"
-        },
-        {
-            "name": "Ultrasound_IRCAD_demo_auto",
-            "path": "Assets/SofaUnity/Modules/Ultrasound/Examples/Ultrasound_IRCAD_demo_auto.unity"
-        },
-        {
-            "name": "HeatTextureTest",
-            "path": "Assets/SofaUnity/Scenes/Benchmarks/HeatTextureTest.unity"
-        },
-        {
-            "name": "Raptor-Tetra2triangle-CUDA",
-            "path": "Assets/SofaUnity/Scenes/Benchmarks/Raptor-Tetra2triangle-CUDA.unity"
-        },
-        {
-            "name": "Raptor-Tetra2triangle",
-            "path": "Assets/SofaUnity/Scenes/Benchmarks/Raptor-Tetra2triangle.unity"
-        },
-        {
-            "name": "liverHD-CUDA",
-            "path": "Assets/SofaUnity/Scenes/Benchmarks/liverHD-CUDA.unity"
-        },
-        {
-            "name": "liverHD-FastCorotational",
-            "path": "Assets/SofaUnity/Scenes/Benchmarks/liverHD-FastCorotational.unity"
-        },
-        {
-            "name": "liverHD",
-            "path": "Assets/SofaUnity/Scenes/Benchmarks/liverHD.unity"
-        },
-        {
-            "name": "BeamDemo_01_Texture",
-            "path": "Assets/SofaUnity/Scenes/Demos/Endoscopy/BeamAdapter/BeamDemo_01_Texture.unity"
-        },
-        {
-            "name": "Capsule_simulation_constraint",
-            "path": "Assets/SofaUnity/Scenes/Demos/Endoscopy/Virtual Capsule Endoscopy/Scenes/Capsule_simulation_constraint.unity"
-        },
+
         {
             "name": "Demo_01_LiverInteraction",
             "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_01_LiverInteraction.unity"
@@ -108,10 +57,6 @@
             "path": "Assets/SofaUnity/Scenes/Demos/Python/LiverPyhonController.unity"
         },
         {
-            "name": "Demo_01_TearingGravity",
-            "path": "Assets/SofaUnity/Scenes/Demos/Tearing/Demo_01_TearingGravity.unity"
-        },
-        {
             "name": "Example_01_SimpleLiver",
             "path": "Assets/SofaUnity/Scenes/Examples/Example_01_SimpleLiver.unity"
         },
@@ -154,14 +99,6 @@
         {
             "name": "Example_11_DataUI",
             "path": "Assets/SofaUnity/Scenes/Examples/Example_11_DataUI.unity"
-        },
-        {
-            "name": "SofaSphereCollisionObject",
-            "path": "Assets/SofaUnity/Scenes/Tutorials/SofaSphereCollisionObject.unity"
-        },
-        {
-            "name": "SurfacePressureForceField",
-            "path": "Assets/SofaUnity/Scenes/Tutorials/SurfacePressureForceField.unity"
         }
         ]
 }
