@@ -1,0 +1,38 @@
+# Goes into the SofaUnity repo as .github/workflows/scene-sofacontext-tests.yml
+# On every PR (opened, new commits pushed, reopened), runs the scene tests on the self-hosted
+# runner of the Unity test PC. The PC does its own checkout in C:\projects\UnityCI\SofaUnity\TestSofaUnity_CI,
+# so there is no actions/checkout step.
+name: Scene SofaContext tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:        # "Run workflow" button in the Actions tab, for manual runs
+    inputs:
+      list:
+        description: "Scene list (in Tests/SceneAutotester/Lists)"
+        required: false
+        default: sofaunity_essentials_test
+
+permissions:
+  contents: read
+
+# a newer push to the same PR cancels the run still going for the older commit
+concurrency:
+  group: scene-sofacontext-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scene-sofacontext-tests:
+    # PRs from forks never run here: their code would run on the Unity PC under the runner's account
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, Windows, unity-sofa]
+    timeout-minutes: 180
+    steps:
+      - name: Run scene tests on the Unity PC
+        shell: cmd
+        env:
+          LIST: ${{ inputs.list || 'sofaunity_essentials_test' }}   # via env, not pasted into the command line
+          GITHUB_TOKEN: ${{ github.token }}                         # read-only job token: fetches SofaUnity over HTTPS
+          MODULES_TOKEN: ${{ secrets.MODULES_TOKEN }}               # optional: read access to SofaUnity_modules (private submodule)
+        run: python -u C:\projects\UnityCI\SofaUnity\on_pull_request.py --list "%LIST%"

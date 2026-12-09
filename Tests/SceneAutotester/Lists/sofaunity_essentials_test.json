@@ -1,0 +1,104 @@
+{
+    "unity_editor": "",
+    "project_path": "",
+    "output_dir": "Results_essentials~",
+    "defaults": {
+        "warmup": 3,
+        "duration": 5,
+        "min_fps": 0,
+        "timeout": 300,
+        "fail_on_errors": false,
+        "ignore_errors": []
+    },
+    "scenes": [
+
+        {
+            "name": "Demo_01_LiverInteraction",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_01_LiverInteraction.unity"
+        },
+        {
+            "name": "Demo_02_LiverInteraction-HD",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_02_LiverInteraction-HD.unity"
+        },
+        {
+            "name": "Demo_03_CubeCarving",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_03_CubeCarving.unity"
+        },
+        {
+            "name": "Demo_04_CubeAdvancedCarving",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_04_CubeAdvancedCarving.unity"
+        },
+        {
+            "name": "Demo_05_LiverCut",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_05_LiverCut.unity"
+        },
+        {
+            "name": "Demo_06_LiverCut-CUDA",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_06_LiverCut-CUDA.unity"
+        },
+        {
+            "name": "Demo_07_MeshController",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_07_MeshController.unity"
+        },
+        {
+            "name": "Demo_08_MouseTissuePicking",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_08_MouseTissuePicking.unity"
+        },
+        {
+            "name": "Demo_09_SphereCollisionObject",
+            "path": "Assets/SofaUnity/Scenes/Demos/Interaction/Demo_09_SphereCollisionObject.unity"
+        },
+        {
+            "name": "LiverPyhon",
+            "path": "Assets/SofaUnity/Scenes/Demos/Python/LiverPyhon.unity"
+        },
+        {
+            "name": "LiverPyhonController",
+            "path": "Assets/SofaUnity/Scenes/Demos/Python/LiverPyhonController.unity"
+        },
+        {
+            "name": "Example_01_SimpleLiver",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_01_SimpleLiver.unity"
+        },
+        {
+            "name": "Example_02_Caduceus",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_02_Caduceus.unity"
+        },
+        {
+            "name": "Example_03_SimpleObjectsCollision",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_03_SimpleObjectsCollision.unity"
+        },
+        {
+            "name": "Example_04_DeformableObjectsCollision",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_04_DeformableObjectsCollision.unity"
+        },
+        {
+            "name": "Example_05_SoftTissue",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_05_SoftTissue.unity"
+        },
+        {
+            "name": "Example_06_BeamModels",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_06_BeamModels.unity"
+        },
+        {
+            "name": "Example_07_SPHFluid",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_07_SPHFluid.unity"
+        },
+        {
+            "name": "Example_08_SPHFluidParticles",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_08_SPHFluidParticles.unity"
+        },
+        {
+            "name": "Example_09_HeatDiffusion",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_09_HeatDiffusion.unity"
+        },
+        {
+            "name": "Example_10_VonMisesDisplay",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_10_VonMisesDisplay.unity"
+        },
+        {
+            "name": "Example_11_DataUI",
+            "path": "Assets/SofaUnity/Scenes/Examples/Example_11_DataUI.unity"
+        }
+        ]
+}
