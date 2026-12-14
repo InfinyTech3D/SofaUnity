@@ -92,7 +92,7 @@ namespace SofaUnityAPI
             // The current WASM build is single-threaded.
             m_native = sofaPhysicsAPI_create(1);
             if (async)
-                Debug.Log("[SofaUnity] WebGL: using synchronous simulation steps.");
+                Debug.LogWarning("[SofaUnity] WebGL: asynchronous simulation is not supported. Switching to synchronous behavior.");
 #else
             if (async)
                 m_native = sofaPhysicsAPI_create(2);
