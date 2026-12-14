@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Runtime.InteropServices;
 
@@ -157,26 +157,54 @@ namespace SofaUnityAPI
         /////////////////////////////////////////////////////////////////////////////////////////
 
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaPhysicsAPI_getDAGNodeComponentsName(IntPtr obj, string nodeName);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaPhysicsAPI_getDAGNodeParentAPIName(IntPtr obj, string nodeName);
 
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaComponentAPI_getBaseComponentType(IntPtr obj, string componentName);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_addDAGNode(IntPtr obj, string parentNodeName, string nodeName);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_changeDAGNodeAPIName(IntPtr obj, string oldNodeName, string newNodeName);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_getDAGNodeTransform(IntPtr obj, string nodeName, string transformType, float[] values);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_setDAGNodeTransform(IntPtr obj, string nodeName, string transformType, float[] values);
 
     }

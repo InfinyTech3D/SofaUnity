@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Runtime.InteropServices;
 
@@ -225,7 +225,11 @@ namespace SofaUnityAPI
         ////////////          Communication API to sofaPhysicsAdvanceAPI         ////////////////
         /////////////////////////////////////////////////////////////////////////////////////////
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_addCube(IntPtr obj, string nodeName, string parentNodeName, bool isRigid);
 
     }

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Runtime.InteropServices;
 using System.Collections;
@@ -974,35 +974,67 @@ namespace SofaUnityAPI
         ///////////            API to Communication with mesh geometry           ////////////////
         /////////////////////////////////////////////////////////////////////////////////////////
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getId(IntPtr obj, string name);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_setActive(IntPtr obj, string name, bool active);
 
 
         /// Get number of vertices in the object
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getNbVertices(IntPtr obj, string name);
 
         /// Binding to access to the position buffer
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getVertices(IntPtr obj, string name, float[] arr);
 
         /// Binding to access to the velocity buffer
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getVelocities(IntPtr obj, string name, float[] arr);
 
         /// Binding to access to the velocity buffer
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getForces(IntPtr obj, string name, float[] arr);
 
         /// Binding to access to the normal buffer
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getNormals(IntPtr obj, string name, float[] arr);
 
         /// Binding to access to the texcoord buffer
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getTexCoords(IntPtr obj, string name, float[] arr);
 
 
@@ -1012,67 +1044,135 @@ namespace SofaUnityAPI
         /////////////////////////////////////////////////////////////////////////////////////////
 
         /// Binding to Edges API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getNbEdges(IntPtr obj, string name);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getEdges(IntPtr obj, string name, int[] arr);
 
 
         /// Binding to Triangles API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getNbTriangles(IntPtr obj, string name);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getTriangles(IntPtr obj, string name, int[] arr);
 
 
         /// Binding to Quads API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getNbQuads(IntPtr obj, string name);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getQuads(IntPtr obj, string name, int[] arr);
 
 
         /// Binding to Tetra API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getNbTetrahedra(IntPtr obj, string name);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getTetrahedra(IntPtr obj, string name, int[] arr);
 
 
         /// Binding to Hexa API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getNbHexahedra(IntPtr obj, string name);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getHexahedra(IntPtr obj, string name, int[] arr);
 
 
         /// Binding to Topology change API
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getTopologyRevision(IntPtr obj, string name);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_setTopologyChanged(IntPtr obj, string name, bool value);
 
         /// Binding to set a new mesh
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_setNbVertices(IntPtr obj, string name, int nbrV);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_setVertices(IntPtr obj, string name, float[] arr);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_setVelocities(IntPtr obj, string name, float[] arr);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_setRestPositions(IntPtr obj, string name, float[] arr);
 
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaMeshAPI_getMeshDimension(IntPtr obj, string name);
 
     }

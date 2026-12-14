@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Runtime.InteropServices;
 using System.Collections;
@@ -7,30 +7,28 @@ using System.Collections.Generic;
 namespace SofaUnityAPI
 {
     /// <summary>
-    /// SofaComponent class that will be linked to a SofacomponentListener Object which allow to listen to all Data of a target component.
-    /// It will connect to the SofaPhysicsAPI. 
+    /// Represents a SOFA component linked to a SofaComponentListener, allowing access to and monitoring of all data fields of the target component.
+    /// Communicates with the native SofaPhysicsAPI.
     /// </summary>
     public class SofaComponentObjectAPI : SofaBaseObjectAPI
     {
-        /// <summary> Default constructor to create a  </summary>
-        /// <param name="simu">Pointer to the SofaPhysicsAPI</param>
-        /// <param name="nameID">Name of this Object</param>
-        /// <param name="isRigid">Type rigid or deformable</param>
-        public SofaComponentObjectAPI(IntPtr simu, string nameID, string parentName, bool isRigid)
-            : base(simu, nameID, parentName, isRigid)
+        /// <summary>
+        /// Creates an API wrapper for a SOFA component.
+        /// </summary>
+        /// <param name="simu">Pointer to the SOFA simulation context.</param>
+        /// <param name="nameID">Unique identifier of the component.</param>
+        /// <param name="parentName">Name of the parent node.</param>
+        /// <param name="isRigid">Whether the object is rigid or deformable.</param>
+        public SofaComponentObjectAPI(IntPtr simu, string nameID, string parentName, bool isRigid) : base(simu, nameID, parentName, isRigid)
         {
-
         }
 
-
-        /// Implicit method load the object from the Sofa side.
         public override void loadObject()
         {
-            //if (m_native != IntPtr.Zero)        
-            if (m_hasObject == false) // first time create object only
+            if (m_hasObject == false)
             {
-                //int res1 = sofaPhysicsAPI_has3DObject(m_simu, m_name);
                 int res1 = -1;
+
                 if (res1 == 0)
                     m_hasObject = true;
                 else
@@ -38,8 +36,6 @@ namespace SofaUnityAPI
             }
         }
 
-
-        /// Method to get all data listen by this component as a json unique string.
         public string loadAllData()
         {
             if (m_hasObject)
@@ -48,14 +44,11 @@ namespace SofaUnityAPI
                 return "None";
         }
 
-
-
-        /////////////////////////////////////////////////////////////////////////////////////////
-        ////////////          Communication API to sofaPhysicsAdvanceAPI         ////////////////
-        /////////////////////////////////////////////////////////////////////////////////////////
-
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", EntryPoint = "sofaComponentAPI_getDataFields", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaPhysics3DObject_getDataFields(IntPtr obj, string name);
     }
-
 }

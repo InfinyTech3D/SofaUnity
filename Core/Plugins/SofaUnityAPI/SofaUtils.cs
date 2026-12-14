@@ -1,83 +1,95 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+﻿using System;
 using UnityEngine;
 
 namespace SofaUnityAPI
 {
     static public class SofaUtils
     {
-        /// Application.dataPath: Unity Editor: <path to project folder>/Assets
         static public string GetPluginFullPrefixPath()
         {
-            string pluginPath;
-#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
-            if (Application.isEditor)
-                pluginPath = "/SofaUnity/Core/Plugins/Native/Windows/x64/";
-            else
-                pluginPath = "/Plugins/x86_64/";
-#elif UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX
-        if (Application.isEditor)
-            pluginPath = "/SofaUnity/Core/Plugins/Native/macOS/";
-        else
-            pluginPath = "/Plugins/x86_64/";
-#elif UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX
-        if (Application.isEditor)
-            pluginPath = "/SofaUnity/Core/Plugins/Native/Linux/x86_64/";
-        else
-            pluginPath = "/Plugins/x86_64/";
-#elif UNITY_ANDROID
-        return Application.persistentDataPath;
-#else
-throw new PlatformNotSupportedException();
-#endif
-            return Application.dataPath + pluginPath;
-        }
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return Application.persistentDataPath + "/";
 
+#elif UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            return Application.dataPath + (Application.isEditor
+                ? "/SofaUnity/Core/Plugins/Native/Windows/x64/"
+                : "/Plugins/x86_64/");
+
+#elif UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX
+            return Application.dataPath + (Application.isEditor
+                ? "/SofaUnity/Core/Plugins/Native/macOS/"
+                : "/Plugins/x86_64/");
+
+#elif UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX
+            return Application.dataPath + (Application.isEditor
+                ? "/SofaUnity/Core/Plugins/Native/Linux/x86_64/"
+                : "/Plugins/x86_64/");
+
+#elif UNITY_ANDROID
+            return Application.persistentDataPath;
+
+#else
+            throw new System.PlatformNotSupportedException();
+#endif
+        }
 
         static public string GetNativePluginPath()
         {
-            string path;
-#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
-            if (Application.isEditor)
-                path = "/SofaUnity/Core/Plugins/Native/Windows/x64/";
-            else
-                path = "/Plugins/x86_64/";
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return "";
+
+#elif UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            return Application.isEditor
+                ? "/SofaUnity/Core/Plugins/Native/Windows/x64/"
+                : "/Plugins/x86_64/";
+
 #elif UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX
-            path = "/SofaUnity/Core/Plugins/Native/macOS/";
+            return "/SofaUnity/Core/Plugins/Native/macOS/";
+
 #elif UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX
-            path = "/SofaUnity/Core/Plugins/Native/Linux/x86_64/";
+            return "/SofaUnity/Core/Plugins/Native/Linux/x86_64/";
+
+#else
+            return "";
 #endif
-            return path;
         }
 
         static public string GetNativeBuildPath()
         {
-            string path;
-#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
-            path = "/Plugins/x86_64/";
-#elif UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX
-            path = "/SofaUnity/Core/Plugins/Native/macOS/";
-#elif UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX
-            path = "/SofaUnity/Core/Plugins/Native/Linux/x86_64/";
-#endif
-            return path;
-        }
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return "";
 
+#elif UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            return "/Plugins/x86_64/";
+
+#elif UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX
+            return "/SofaUnity/Core/Plugins/Native/macOS/";
+
+#elif UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX
+            return "/SofaUnity/Core/Plugins/Native/Linux/x86_64/";
+
+#else
+            return "";
+#endif
+        }
 
         static public string GetPluginFullName(string pluginName)
         {
-            string pluginFullPath = "";
-#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
-            pluginFullPath = pluginName + ".dll";
-#elif UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX || UNITY_ANDROID
-            pluginFullPath = "lib" + pluginName + ".so";
-#elif UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX
-            pluginFullPath = "lib" + pluginName + ".dylib";
-#endif
-            return pluginFullPath;
-        }
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return "";
 
+#elif UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            return pluginName + ".dll";
+
+#elif UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX || UNITY_ANDROID
+            return "lib" + pluginName + ".so";
+
+#elif UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX
+            return "lib" + pluginName + ".dylib";
+
+#else
+            return "";
+#endif
+        }
     }
 }
-

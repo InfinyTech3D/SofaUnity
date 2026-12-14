@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 using System.Runtime.InteropServices;
 
@@ -131,29 +131,57 @@ namespace SofaUnityAPI
         /////////////////////////////////////////////////////////////////////////////////////////
 
         /// API to create a specific ray caster tool.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_createResectionTool(IntPtr obj, string toolName, float length);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_createAttachTool(IntPtr obj, string toolName, float length);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_createFixConstraintTool(IntPtr obj, string toolName, float length);
 
         /// Binding to activate or desactivate the tool.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_activateTool(IntPtr obj, string toolName, bool value);
 
         /// Binding to propagate the ray position and direction.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_castRay(IntPtr obj, string toolName, float[] origin, float[] direction);
 
         /// Binding to propagate the ray position and direction.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern int sofaPhysicsAPI_setToolAttribute(IntPtr obj, string toolName, string dataName, float[] value);
 
         /// Binding to get the name of the mesh touched by the ray.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.Cdecl)]
+#else
         [DllImport("SofaVerseAPI", CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+#endif
         public static extern string sofaPhysicsAPI_getInteractObjectName(IntPtr obj, string toolName);
 
 

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using SofaUnityAPI;
@@ -346,6 +346,30 @@ namespace SofaUnity
                     SofaBaseComponent[] components = child.GetComponents<SofaBaseComponent>();
                     foreach (SofaBaseComponent component in components)
                     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                        // A packaged OglModel is represented by VisualModelImpl in native SOFA.
+                        // Preserve the serialized Unity object (including its material and textures).
+                        if (component is SofaVisualModel &&
+                            component.UniqueNameId != compoName &&
+                            !compoNames.Contains(component.UniqueNameId))
+                        {
+                            string[] idParts = component.UniqueNameId.Split('@');
+                            if (idParts.Length >= 2 && idParts[1] == "OglModel")
+                            {
+                                idParts[1] = "VisualModelImpl";
+                                string adaptedId = string.Join("@", idParts);
+
+                                if (adaptedId == compoName &&
+                                    m_impl.GetBaseComponentType(compoName) == "SofaVisualModel")
+                                {
+                                    Debug.Log("[SOFA WebGL] Reconnecting visual model: " +
+                                              component.UniqueNameId + " -> " + compoName);
+                                    component.UniqueNameId = compoName;
+                                    component.m_componentType = "VisualModelImpl";
+                                }
+                            }
+                        }
+#endif
                         if (component != null && component.UniqueNameId == compoName)
                         {
                             component.Reconnect(this.m_sofaContext);
