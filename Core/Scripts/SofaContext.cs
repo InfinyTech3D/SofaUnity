@@ -35,57 +35,30 @@ namespace SofaUnity
 
         private SofaGraphicAPI m_graphicAPI = null;
 
-        // The serialized SceneFileManager filename is the package key on every platform.
-        public static string GetWebGLRelativeScenePath(string filename)
-        {
-            if (string.IsNullOrWhiteSpace(filename))
-                throw new ArgumentException("No SOFA scene is assigned.");
-
-            string relative = filename.Replace('\\', '/');
-            // SceneFileManager normally stores a path relative to Assets.
-            relative = relative.TrimStart('/');
-            while (relative.Contains("//"))
-                relative = relative.Replace("//", "/");
-            if (relative.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
-                relative = relative.Substring(7);
-
-            ValidateWebGLRelativePath(relative);
-            return relative;
-        }
-
-        public static void ValidateWebGLRelativePath(string path)
-        {
-            if (string.IsNullOrEmpty(path) || path.IndexOf(':') >= 0 ||
-                path.IndexOf('\\') >= 0 || path.IndexOf('\r') >= 0 || path.IndexOf('\n') >= 0)
-                throw new ArgumentException("Invalid package path: " + path);
-
-            foreach (string part in path.Split('/'))
-                if (part.Length == 0 || part == "." || part == "..")
-                    throw new ArgumentException("Invalid package path: " + path);
-        }
-
-        public static string GetWebGLPackageResourcePath(string relativeScene)
-        {
-            ValidateWebGLRelativePath(relativeScene);
-            return "SofaWebGLScenes/" + relativeScene;
-        }
-
 #if UNITY_WEBGL && !UNITY_EDITOR
         private string m_webGLScenePath;
         private string m_webGLPreparedScene;
         private bool m_webGLInitializationFailed;
         private int m_webGLStepCount;
+        private bool m_webGLSceneLoaded;
+        private float m_webGLNativeTime;
+        private float m_webGLLastSample;
+        private float m_webGLLastStepWallTime;
+        private float m_webGLStepsPerSecond;
+        private float m_webGLTimeRatio;
+        private float m_webGLSampleSimTime;
+        private int m_webGLSampleStep;
 
         private bool PrepareWebGLScene()
         {
             try
             {
-                string scene = GetWebGLRelativeScenePath(m_sceneFileMgr?.SceneFilename);
+                string scene = SofaWebGLUtils.GetWebGLRelativeScenePath(m_sceneFileMgr?.SceneFilename);
                 if (m_webGLPreparedScene == scene && !string.IsNullOrEmpty(m_webGLScenePath)
                     && File.Exists(m_webGLScenePath))
                     return true;
 
-                string resourceRoot = GetWebGLPackageResourcePath(scene);
+                string resourceRoot = SofaWebGLUtils.GetWebGLPackageResourcePath(scene);
                 TextAsset manifest = Resources.Load<TextAsset>(resourceRoot + "/manifest");
                 if (manifest == null)
                     throw new FileNotFoundException("Scene not packaged. In the Editor, select SofaContext and use Tools > SOFA > Package Selected Scene for WebGL: " + scene);
@@ -101,7 +74,7 @@ namespace SofaUnity
                 for (int i = 0; i < files.Length; i++)
                 {
                     string relative = files[i];
-                    ValidateWebGLRelativePath(relative);
+                    SofaWebGLUtils.ValidateWebGLRelativePath(relative);
                     string resource = resourceRoot + "/file_" + i.ToString("D6");
                     TextAsset asset = Resources.Load<TextAsset>(resource);
                     if (asset == null)
@@ -110,6 +83,7 @@ namespace SofaUnity
                     string destination = Path.Combine(directory, relative);
                     Directory.CreateDirectory(Path.GetDirectoryName(destination));
                     File.WriteAllBytes(destination, asset.bytes);
+                    Resources.UnloadAsset(asset);
                     if (relative == scene)
                         hasScene = true;
                 }
@@ -118,7 +92,7 @@ namespace SofaUnity
                     throw new FileNotFoundException("Manifest does not contain selected scene: " + scene);
 
                 m_webGLScenePath = Path.Combine(directory, scene);
-                ResolveWebGLMeshPaths(m_webGLScenePath, directory);
+                SofaWebGLUtils.ResolveWebGLMeshPaths(m_webGLScenePath, directory);
                 m_webGLPreparedScene = scene;
                 Debug.Log("[SOFA WebGL] Selected scene: " + scene);
                 Debug.Log("[SOFA WebGL] Scene files ready: " + m_webGLScenePath + " (" + files.Length + " files)");
@@ -133,66 +107,9 @@ namespace SofaUnity
             }
         }
 
-        // Rewrite file-valued attributes in the extracted XML copy only.
-        // SOFA's topology loader may not resolve relative paths on WebGL.
-        private static void ResolveWebGLMeshPaths(string scenePath, string packageDirectory)
-        {
-            string sceneDirectory = Path.GetDirectoryName(scenePath);
-            string packageRoot = Path.GetFullPath(packageDirectory).TrimEnd('/') + "/";
-            var xml = new System.Xml.XmlDocument
-            {
-                PreserveWhitespace = true,
-                XmlResolver = null
-            };
-
-            using (var reader = System.Xml.XmlReader.Create(scenePath,
-                new System.Xml.XmlReaderSettings
-                {
-                    DtdProcessing = System.Xml.DtdProcessing.Prohibit,
-                    XmlResolver = null
-                }))
-            {
-                xml.Load(reader);
-            }
-
-            int resolved = 0;
-            foreach (System.Xml.XmlAttribute attribute in
-                xml.SelectNodes("//@filename | //@fileTopology"))
-            {
-                string value = attribute.Value.Trim();
-                if (string.IsNullOrEmpty(value) || value.StartsWith("@") ||
-                    value.Contains("://"))
-                    continue;
-
-                string relative = value.Replace('\\', '/');
-                if (Path.IsPathRooted(relative) || relative.IndexOf(':') >= 0)
-                {
-                    Debug.LogWarning("[SOFA WebGL] Leaving absolute asset reference unchanged: " + value);
-                    continue;
-                }
-
-                string absolute = Path.GetFullPath(Path.Combine(sceneDirectory, relative))
-                    .Replace('\\', '/');
-
-                if (!absolute.StartsWith(packageRoot, StringComparison.Ordinal) ||
-                    !File.Exists(absolute))
-                {
-                    Debug.LogWarning("[SOFA WebGL] Unresolved scene asset: " + value);
-                    continue;
-                }
-
-                attribute.Value = absolute;
-                resolved++;
-            }
-
-            if (resolved > 0)
-                xml.Save(scenePath);
-
-            Debug.Log("[SOFA WebGL] Resolved " + resolved + " scene asset paths.");
-        }
-
         private bool LoadWebGLScene()
         {
+            m_webGLSceneLoaded = false;
             if (m_impl == null || !PrepareWebGLScene())
             {
                 m_webGLInitializationFailed = true;
@@ -214,6 +131,12 @@ namespace SofaUnity
 
             m_webGLInitializationFailed = false;
             m_webGLStepCount = 0;
+            m_webGLSceneLoaded = true;
+            m_webGLNativeTime = m_impl.GetTime();
+            m_webGLSampleSimTime = m_webGLNativeTime;
+            m_webGLLastSample = m_webGLLastStepWallTime = Time.realtimeSinceStartup;
+            m_webGLSampleStep = 0;
+            m_webGLStepsPerSecond = m_webGLTimeRatio = 0f;
             Debug.Log("[SOFA WebGL] Native DAG nodes: " + m_impl.getNbrDAGNode());
             return true;
         }
@@ -240,7 +163,7 @@ namespace SofaUnity
         public bool StepbyStep = false;
 
         [SerializeField]
-        
+
         protected bool m_asyncSimulation = false;
 
         /// Parameter: Vector representing the gravity force.
@@ -389,10 +312,10 @@ namespace SofaUnity
                 Debug.LogError("SofaContext::ChangeScenePath: m_sceneFileMgr is null, cannot change scene path.");
                 return false;
             }
-            
+
             if (m_log)
                 Debug.Log("#### SofaContext ChangeScenePath to: " + newPath);
-            
+
             return m_sceneFileMgr.ChangeSceneFilepathNoLoad(newPath);
         }
 
@@ -430,7 +353,7 @@ namespace SofaUnity
 
         public float GetFactorUnityToSofa(int dir = -1)
         {
-            float factor = GetFactorSofaToUnity(dir);               
+            float factor = GetFactorSofaToUnity(dir);
             if (factor != 0.0f) factor = 1 / factor;
 
             return factor;
@@ -441,7 +364,7 @@ namespace SofaUnity
         ////////       Behavior methods      ///////
         ////////////////////////////////////////////
 
-        
+
         public bool breakerActivated = false;
         private int cptBreaker = 0;
         private int countDownBreaker = 10;
@@ -451,7 +374,7 @@ namespace SofaUnity
             cptBreaker = 0;
         }
 
-     
+
         public void RegisterRayCaster(SofaRayCaster obj)
         {
             if (m_casters == null)
@@ -468,8 +391,8 @@ namespace SofaUnity
         {
             m_objects.Add(obj);
         }
-       
-        
+
+
         /// Method called at GameObject creation.
         void Awake()
         {
@@ -513,7 +436,7 @@ namespace SofaUnity
             if (m_impl != null)
             {
                 if (m_log)
-                    Debug.Log("SofaContext::OnDestroy stop now.");                
+                    Debug.Log("SofaContext::OnDestroy stop now.");
 
                 if (m_log)
                     Debug.Log("## SofaContext status before stop: " + m_impl.contextStatus());
@@ -538,6 +461,7 @@ namespace SofaUnity
                 m_impl.Dispose();
             }
         }
+
 
         private void OnApplicationQuit()
         {
@@ -647,7 +571,7 @@ namespace SofaUnity
             // Create the GraphicAPI
             if (m_graphicAPI == null)
                 m_graphicAPI = new SofaGraphicAPI();
-            else 
+            else
                 Debug.LogWarning("## m_graphicAPI already created...");
 
 
@@ -667,7 +591,7 @@ namespace SofaUnity
                 m_pluginMgr.printAvailablePlugin();
             }
 #endif
-                
+
             // start sofa instance
             if (m_log)
                 Debug.Log("## SofaContext status before start: " + m_impl.contextStatus());
@@ -698,11 +622,11 @@ namespace SofaUnity
                 // reconnect the full graph
                 ReconnectSofaScene();
             }
-                
+
 
             if (m_log)
                 Debug.Log("## SofaContext status end init: " + m_impl.contextStatus());
-            
+
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (m_webGLInitializationFailed)
                 return;
@@ -744,7 +668,7 @@ namespace SofaUnity
             else
                 UpdateImplSync();
 
-            
+
 
             // counter if need to freeze the simulation for several iterations
             cptBreaker++;
@@ -771,7 +695,7 @@ namespace SofaUnity
             //    m_times.Add(Time.time);
             //    float sofaTime = m_impl.GetTime();
             //    m_sofaTimes.Add(sofaTime);
-                
+
             //    Debug.Log("Step: " + countStep + " | time: " + Time.time + " | SOFA: " + sofaTime);
 
             //    if (countStep == 1000)
@@ -789,7 +713,7 @@ namespace SofaUnity
             //}
             //countStep++;
         }
-                
+
 
         private float nextUpdate = 0.0f;
 
@@ -801,7 +725,22 @@ namespace SofaUnity
 
                 m_impl.step();
 #if UNITY_WEBGL && !UNITY_EDITOR
-                if (++m_webGLStepCount % 100 == 0)
+                ++m_webGLStepCount;
+                m_webGLLastStepWallTime = Time.realtimeSinceStartup;
+                float elapsed = m_webGLLastStepWallTime - m_webGLLastSample;
+                if (m_webGLStepCount == 1 || elapsed >= .5f)
+                {
+                    m_webGLNativeTime = m_impl.GetTime();
+                    if (elapsed > .0001f)
+                    {
+                        m_webGLStepsPerSecond = (m_webGLStepCount - m_webGLSampleStep) / elapsed;
+                        m_webGLTimeRatio = (m_webGLNativeTime - m_webGLSampleSimTime) / elapsed;
+                    }
+                    m_webGLLastSample = m_webGLLastStepWallTime;
+                    m_webGLSampleStep = m_webGLStepCount;
+                    m_webGLSampleSimTime = m_webGLNativeTime;
+                }
+                if (m_webGLStepCount % 100 == 0)
                     Debug.Log("[SOFA WebGL] Step " + m_webGLStepCount + " | simulation time: " + m_impl.GetTime());
 #endif
 
@@ -822,7 +761,7 @@ namespace SofaUnity
 //                    Debug.Log("isAsyncStepCompleted: YES ");
 
                     // physics simulation step completed and is not running
-                    // perform data synchronization safely (no need of synchronization locks)                        
+                    // perform data synchronization safely (no need of synchronization locks)         
                     if (m_nodeGraphMgr != null)
                         m_nodeGraphMgr.PropagateSetDirty(true);
 
@@ -873,7 +812,7 @@ namespace SofaUnity
             }
         }
 
-        
+
 
         /// Method to load a filename and create GameObject per Sofa object found.
         public void LoadSofaScene()
@@ -892,7 +831,7 @@ namespace SofaUnity
                 Debug.LogError("m_impl is null");
                 return;
             }
-            
+
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (!LoadWebGLScene())
                 return;
@@ -958,6 +897,9 @@ namespace SofaUnity
         /// Method to reload the current scene. Will clear SOFA scene and reload it internally. Then will reconnect the graph in Unity.
         public void ReloadSofaScene()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            m_webGLSceneLoaded = false;
+#endif
             m_impl.stop();
             m_impl.unload();
 
@@ -974,13 +916,16 @@ namespace SofaUnity
         /// Method to clear the current scene in SOFA and clear the graph in Unity.
         public void ClearSofaScene()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            m_webGLSceneLoaded = false;
+#endif
             m_impl.stop();
             m_impl.unload();
             m_nodeGraphMgr.ClearManager();
             m_impl.start();
         }
 
-        
+
         public void SofaKeyPressEvent(int keyId)
         {
             m_impl.SofaKeyPressEvent(keyId);
