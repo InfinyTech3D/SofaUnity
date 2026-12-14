@@ -44,13 +44,9 @@ namespace SofaUnity
 
                 if (m_sofaDetectionOutputs == null)
                 {
-#if UNITY_WEBGL && !UNITY_EDITOR
-                    Debug.LogWarning("[SOFA WebGL] Collision detection output visualization is unavailable in this packaged scene.");
+                    Debug.LogWarning("Collision detection visualization requested but SofaDetectionDisplay component not found in scene.");
                     m_drawCollisions = false;
                     enabled = false;
-#else
-                    Debug.LogError("SofaDetectionDisplay component not set and not found.");
-#endif
                     isReady = false;
                     return;
                 }
