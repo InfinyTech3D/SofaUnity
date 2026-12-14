@@ -326,7 +326,7 @@ namespace SofaUnityAPI
         public void initGlutGlew()
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
-            // Native GLUT/GLEW initialization is not supported on WebGL.
+            Debug.LogError("Native GLUT/GLEW initialization is not supported on WebGL.");
 #else
             if (m_native != IntPtr.Zero)
             {
