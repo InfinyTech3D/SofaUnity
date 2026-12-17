@@ -21,6 +21,10 @@ namespace SofaUnity
         /// Pointer to the unique sofa mesh
         public SofaMesh m_sofaMesh = null;
 
+        /// GameObject names used to find the tools automatically (leave empty to disable the search)
+        public string tool_one_default_name;
+        public string tool_two_default_name;
+
         [SerializeField]
         public List<BeamToolEntry> m_tools = new List<BeamToolEntry>();
 
@@ -49,23 +53,23 @@ namespace SofaUnity
             }
 
             // Try to find the guide catheter tool automatically
-            if (m_tools.Count > 1 && m_tools[0].m_slave != null && m_tools[0].m_slave.name == "tipJudkin")
+            if (m_tools.Count > 1 && m_tools[0].m_slave != null && m_tools[0].m_slave.name == "tipJudkin" && !string.IsNullOrEmpty(tool_one_default_name))
             {
-                GameObject toolGO = GameObject.Find("WireBeamInterpolation  -  Interpol_GuideCatheter");
+                GameObject toolGO = GameObject.Find(tool_one_default_name);
                 if (toolGO != null)
                     m_tools[0].m_tool = toolGO.GetComponent<SofaComponent>();
                 if (m_tools[0].m_tool == null)
-                    Debug.LogWarning("BeamAdapterTracker: could not find SofaComponent on 'WireBeamInterpolation  -  Interpol_GuideCatheter'.");
+                    Debug.LogWarning("BeamAdapterTracker: could not find SofaComponent on '" + tool_one_default_name + "'.");
             }
 
             // Try to find the guide wire tool automatically
-            if (m_tools.Count > 1 && m_tools[1].m_slave != null && m_tools[1].m_slave.name == "tipGuideWire")
+            if (m_tools.Count > 1 && m_tools[1].m_slave != null && m_tools[1].m_slave.name == "tipGuideWire" && !string.IsNullOrEmpty(tool_two_default_name))
             {
-                GameObject toolGO = GameObject.Find("WireBeamInterpolation  -  Interpol_GuideWire");
+                GameObject toolGO = GameObject.Find(tool_two_default_name);
                 if (toolGO != null)
                     m_tools[1].m_tool = toolGO.GetComponent<SofaComponent>();
                 if (m_tools[1].m_tool == null)
-                    Debug.LogWarning("BeamAdapterTracker: could not find SofaComponent on 'WireBeamInterpolation  -  Interpol_GuideWire'.");
+                    Debug.LogWarning("BeamAdapterTracker: could not find SofaComponent on '" + tool_two_default_name + "'.");
             }
 
             // Connect wireTipIndex for each tool
