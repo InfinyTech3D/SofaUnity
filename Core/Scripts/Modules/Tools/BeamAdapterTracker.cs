@@ -21,6 +21,10 @@ namespace SofaUnity
         /// Pointer to the unique sofa mesh
         public SofaMesh m_sofaMesh = null;
 
+        /// GameObject names used to find the tools automatically (leave empty to disable the search)
+        public string tool_one_default_name;
+        public string tool_two_default_name;
+
         [SerializeField]
         public List<BeamToolEntry> m_tools = new List<BeamToolEntry>();
 
@@ -29,6 +33,45 @@ namespace SofaUnity
 
         void Start()
         {
+            // Try to find the SofaMesh automatically if not set
+            if (m_sofaMesh == null)
+            {
+                GameObject instruments = GameObject.Find("SofaNode - Instruments");
+                if (instruments != null)
+                {
+                    foreach (Transform child in instruments.GetComponentsInChildren<Transform>(true))
+                    {
+                        if (child.name == "SofaMesh  -  RegularGridTopology")
+                        {
+                            m_sofaMesh = child.GetComponent<SofaMesh>();
+                            break;
+                        }
+                    }
+                }
+                if (m_sofaMesh == null)
+                    Debug.LogWarning("BeamAdapterTracker: could not find 'SofaMesh  -  RegularGridTopology' under 'SofaNode - Instruments'.");
+            }
+
+            // Try to find the guide catheter tool automatically
+            if (m_tools.Count > 1 && m_tools[0].m_slave != null && m_tools[0].m_slave.name == "tipJudkin" && !string.IsNullOrEmpty(tool_one_default_name))
+            {
+                GameObject toolGO = GameObject.Find(tool_one_default_name);
+                if (toolGO != null)
+                    m_tools[0].m_tool = toolGO.GetComponent<SofaComponent>();
+                if (m_tools[0].m_tool == null)
+                    Debug.LogWarning("BeamAdapterTracker: could not find SofaComponent on '" + tool_one_default_name + "'.");
+            }
+
+            // Try to find the guide wire tool automatically
+            if (m_tools.Count > 1 && m_tools[1].m_slave != null && m_tools[1].m_slave.name == "tipGuideWire" && !string.IsNullOrEmpty(tool_two_default_name))
+            {
+                GameObject toolGO = GameObject.Find(tool_two_default_name);
+                if (toolGO != null)
+                    m_tools[1].m_tool = toolGO.GetComponent<SofaComponent>();
+                if (m_tools[1].m_tool == null)
+                    Debug.LogWarning("BeamAdapterTracker: could not find SofaComponent on '" + tool_two_default_name + "'.");
+            }
+
             // Connect wireTipIndex for each tool
             foreach (BeamToolEntry entry in m_tools)
             {
